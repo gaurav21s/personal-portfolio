@@ -5,6 +5,9 @@ export const profile = {
   location: "Surat, India",
   email: "shrivastavgaurav5656@gmail.com",
   contactForm: "https://form.typeform.com/to/apzUUKK0",
+  linkedin: "https://www.linkedin.com/in/gaurav-shrivastav-gs/",
+  // Paste a Cal.com or Calendly link here to show a "Book a 20-min call" button.
+  bookingUrl: "",
   site: "https://gaurav21s-aiml.vercel.app",
 };
 
@@ -286,3 +289,6 @@ export const openTo = [
   "Job opportunities",
   "Sponsored developer content",
 ];
+
+export const sponsorNote =
+  "For sponsored posts: 2,600+ Medium followers and 10K to 15K views a month, mostly engineers building with LLMs, RAG and agents.";

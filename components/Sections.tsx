@@ -1,8 +1,10 @@
+import Link from "next/link";
 import ArchDiagram from "./ArchDiagram";
+import ContactActions from "./ContactActions";
 import SkillsOrbit from "./skills/SkillsOrbit";
 import { Icon } from "./Icons";
 import { diagrams } from "@/lib/diagrams";
-import { about, experience, moreProjects, openTo, profile, projects, skills, socials, writing } from "@/lib/content";
+import { about, experience, moreProjects, openTo, profile, projects, skills, socials, sponsorNote, writing } from "@/lib/content";
 
 function SectionTitle({ title, intro }: { title: string; intro?: string }) {
   return (
@@ -138,7 +140,9 @@ export function Projects() {
                     {String(idx + 1).padStart(2, "0")} · {p.context}
                     {p.year && ` · ${p.year}`}
                   </p>
-                  <h3 className="mt-3 text-2xl font-medium text-gray-900">{p.name}</h3>
+                  <h3 className="mt-3 text-2xl font-medium text-gray-900">
+                    <Link href={`/projects/${p.id}`} className="hover:text-blue-700">{p.name}</Link>
+                  </h3>
                   <p className="mt-1 text-xs tracking-[0.18em] text-gray-500 uppercase">{p.kicker}</p>
                   <ul className="mt-5 flex flex-wrap gap-2">
                     {p.tags.map((t) => (
@@ -147,16 +151,18 @@ export function Projects() {
                       </li>
                     ))}
                   </ul>
-                  {p.links && (
-                    <div className="mt-6 flex flex-wrap gap-5">
-                      {p.links.map((l) => (
+                  <div className="mt-6 flex flex-wrap gap-5">
+                    <Link href={`/projects/${p.id}`} className="group inline-flex items-center gap-1.5 text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900">
+                      Full page and share
+                      <Icon.arrowUpRight className="h-3.5 w-3.5 text-gray-400 transition group-hover:text-gray-900" />
+                    </Link>
+                    {p.links?.map((l) => (
                         <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900">
                           {l.label}
                           <Icon.arrowUpRight className="h-3.5 w-3.5 text-gray-400 transition group-hover:text-gray-900" />
                         </a>
-                      ))}
-                    </div>
-                  )}
+                    ))}
+                  </div>
                 </div>
                 <div>
                   <p className="leading-relaxed font-light text-gray-700">{p.description}</p>
@@ -302,15 +308,8 @@ export function Contact() {
                 </li>
               ))}
             </ul>
-            <a
-              href={profile.contactForm}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center rounded-full bg-gray-900 px-9 py-4 font-medium tracking-wide text-white shadow-lg transition-colors hover:bg-black"
-            >
-              Get in touch
-            </a>
-            <p className="mt-4 text-sm font-light text-gray-500">Opens a short form on Typeform.</p>
+            <ContactActions />
+            <p className="mt-6 max-w-md text-sm leading-relaxed font-light text-gray-500">{sponsorNote}</p>
           </div>
         </div>
         <footer className="mt-28 border-t border-gray-200 pt-8 text-center text-sm font-light text-gray-500">
