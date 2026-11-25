@@ -112,10 +112,11 @@ export default function Hero() {
           />
         </div>
 
-        <p className="mb-6 text-[11px] leading-6 font-normal tracking-[0.32em] text-gray-500 uppercase sm:text-xs sm:tracking-[0.45em]">
-          <span className="block sm:inline">{profile.roles[0]}</span>
-          <span className="mx-2 hidden text-gray-300 sm:inline">|</span>
-          <span className="block sm:inline">{profile.roles[1]}</span>
+        <p className="role-pill mb-7 inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-full border border-gray-200 bg-white/85 px-5 py-2.5 text-[11px] leading-5 uppercase shadow-[0_8px_30px_-12px_rgb(17_24_39/0.25)] backdrop-blur sm:px-6 sm:text-[13px]">
+          <span className="role-dot" aria-hidden="true" />
+          <span className="font-medium tracking-[0.28em] text-gray-900 sm:tracking-[0.34em]">{profile.roles[0]}</span>
+          <span className="hidden h-3.5 w-px bg-gray-300 sm:inline-block" aria-hidden="true" />
+          <span className="font-medium tracking-[0.28em] text-blue-700 sm:tracking-[0.34em]">{profile.roles[1]}</span>
         </p>
 
         <h1 className="text-[2.35rem] leading-[1.08] font-light tracking-tight text-gray-950 sm:text-6xl md:text-7xl">

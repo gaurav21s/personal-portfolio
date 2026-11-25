@@ -199,3 +199,12 @@ body {
   .orbit-spin, .orbit-logo { animation: none; }
   .orbit-logo { transform: translate(-50%, -50%); }
 }
+
+/* ---------- hero role pill ---------- */
+.role-dot { position: relative; width: 8px; height: 8px; border-radius: 9999px; background: #2563eb; }
+.role-dot::after {
+  content: ""; position: absolute; inset: -4px; border-radius: 9999px; border: 1.5px solid #2563eb;
+  animation: role-ping 2.2s ease-out infinite;
+}
+@keyframes role-ping { from { transform: scale(0.5); opacity: 0.8; } to { transform: scale(1.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .role-dot::after { animation: none; opacity: 0; } }
