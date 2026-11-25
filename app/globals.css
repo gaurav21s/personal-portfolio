@@ -1,0 +1,168 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+:root {
+  --ink: #111827;
+  --soft: #6b7280;
+  --line: #d1d5db;
+  --flow: #2563eb;
+  color-scheme: light;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+body {
+  background: #ffffff;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+::selection { background: #dbeafe; }
+:focus-visible { outline: 2px solid var(--flow); outline-offset: 3px; }
+
+/* ---------- hero ---------- */
+.rings .orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border-radius: 9999px;
+  border: 1px solid rgb(17 24 39 / 0.06);
+  transform: translate(
+    calc(-50% + var(--px, 0) * var(--depth, 4) * 1px),
+    calc(-50% + var(--py, 0) * var(--depth, 4) * 1px)
+  );
+  will-change: transform;
+}
+.neural canvas { display: block; }
+.photo-ring {
+  position: relative;
+  border-radius: 9999px;
+  padding: 6px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.04), 0 12px 40px -12px rgb(17 24 39 / 0.25);
+}
+.caret {
+  display: inline-block;
+  width: 2px;
+  height: 0.9em;
+  margin-left: 4px;
+  vertical-align: -0.08em;
+  background: var(--ink);
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink { 50% { opacity: 0; } }
+.navlink { position: relative; }
+.navlink::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transition: transform 0.25s ease;
+}
+.navlink:hover::after { transform: scaleX(1); }
+.bob { animation: bob 2.2s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(3px); } }
+
+.dock { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+
+/* ---------- skills ---------- */
+.logo-cell {
+  display: flex;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #f0f1f3;
+  border-radius: 10px;
+  background: #fafafa;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+}
+.logo-cell img { filter: grayscale(1) opacity(0.55); transition: filter 0.2s; }
+.logo-cell:hover { background: #fff; border-color: #e5e7eb; transform: translateY(-2px); }
+.logo-cell:hover img { filter: none; }
+
+/* ---------- architecture diagrams ---------- */
+.arch {
+  margin-top: 2.5rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 1px 1px, rgb(17 24 39 / 0.07) 1px, transparent 0) 0 0 / 22px 22px,
+    #ffffff;
+  overflow: hidden;
+}
+.arch-scroll { overflow-x: auto; padding: 18px 14px 6px; }
+.arch-svg { display: block; width: 100%; height: auto; font-family: var(--font-sans); }
+.arch-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 12px;
+  min-height: 72px;
+  border-top: 1px solid #f0f1f3;
+  background: rgb(249 250 251 / 0.9);
+  padding: 14px 20px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: #4b5563;
+}
+.arch-caption-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.arch-hint { width: 100%; font-size: 12px; color: #9ca3af; }
+
+.arch-group { fill: rgb(243 244 246 / 0.55); stroke: #d1d5db; stroke-dasharray: 4 5; }
+.arch-group-label { font-size: 10px; letter-spacing: 0.14em; fill: #9ca3af; font-weight: 600; }
+
+.arch-line { stroke: #9ca3af; stroke-width: 1.4; transition: stroke 0.2s, opacity 0.2s; }
+.arch-line.is-dashed { stroke-dasharray: 5 5; }
+.arch-line.is-dashed.is-flowing { animation: dash 1.2s linear infinite; }
+@keyframes dash { to { stroke-dashoffset: -20; } }
+.arch-arrow { fill: #9ca3af; }
+.arch-arrow-on { fill: var(--flow); }
+.arch-dot { fill: var(--flow); opacity: 0.75; }
+.arch-edge-label { font-size: 11px; fill: #6b7280; paint-order: stroke; stroke: #fff; stroke-width: 4px; }
+.arch-edge.is-on .arch-line { stroke: var(--flow); stroke-width: 1.8; }
+.arch-edge.is-dim { opacity: 0.25; }
+
+.arch-node { cursor: pointer; outline: none; transition: opacity 0.2s; }
+.arch-node.is-dim { opacity: 0.3; }
+.arch-body { fill: #ffffff; stroke: #d1d5db; stroke-width: 1.2; transition: stroke 0.2s, fill 0.2s; }
+.arch-shape { filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.04)); }
+.arch-label { font-size: 13px; font-weight: 500; fill: #111827; pointer-events: none; }
+.arch-sub { font-size: 10.5px; fill: #6b7280; pointer-events: none; }
+
+.k-io .arch-body { fill: #f9fafb; }
+.k-agent .arch-body { fill: #111827; stroke: #111827; }
+.k-agent .arch-label { fill: #ffffff; }
+.k-agent .arch-sub { fill: #9ca3af; }
+.k-model .arch-body { fill: #eff6ff; stroke: #bfdbfe; }
+.k-guard .arch-body { stroke: #9ca3af; stroke-dasharray: 4 3; }
+.k-store .arch-body { fill: #f8fafc; stroke: #94a3b8; }
+.k-store .arch-lid { fill: #eef2f7; }
+.arch-ext-dot { fill: #22c55e; }
+
+.arch-node:hover .arch-body,
+.arch-node:focus-visible .arch-body,
+.arch-node.is-active .arch-body { stroke: var(--flow); stroke-width: 1.8; }
+.k-agent.is-active .arch-body,
+.k-agent:hover .arch-body { fill: #1e3a8a; stroke: #1e3a8a; }
+
+@media (prefers-reduced-motion: reduce) {
+  .caret, .bob { animation: none; }
+}
