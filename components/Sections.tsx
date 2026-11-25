@@ -1,4 +1,5 @@
 import ArchDiagram from "./ArchDiagram";
+import SkillsOrbit from "./skills/SkillsOrbit";
 import { Icon } from "./Icons";
 import { diagrams } from "@/lib/diagrams";
 import { about, experience, moreProjects, openTo, profile, projects, skills, socials, writing } from "@/lib/content";
@@ -97,14 +98,9 @@ export function Skills() {
     <section id="skills" className="scroll-mt-8 bg-white px-6 py-28 sm:px-8 sm:py-32">
       <div className="mx-auto max-w-5xl">
         <SectionTitle title="Skills" />
-        <ul className="logo-grid mx-auto mb-16 grid max-w-3xl grid-cols-6 gap-3 sm:grid-cols-8">
-          {skills.logos.map((s) => (
-            <li key={s} className="logo-cell" title={s}>
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={`https://cdn.simpleicons.org/${s}`} alt={s} width={22} height={22} loading="lazy" />
-            </li>
-          ))}
-        </ul>
+        <div className="mb-20">
+          <SkillsOrbit />
+        </div>
         <div className="grid gap-12 sm:grid-cols-2">
           {skills.groups.map((g) => (
             <div key={g.name}>
@@ -258,7 +254,6 @@ export function Writing() {
 export function Contact() {
   const rows = [
     { icon: Icon.mail, label: "Email", value: profile.email, href: `mailto:${profile.email}` },
-    { icon: Icon.phone, label: "Phone", value: profile.phone, href: `tel:${profile.phone.replace(/\s/g, "")}` },
     { icon: Icon.pin, label: "Location", value: profile.location },
   ];
   return (

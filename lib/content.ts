@@ -4,7 +4,6 @@ export const profile = {
   roles: ["Senior AI Engineer", "GenAI · RAG · Agents"],
   location: "Surat, India",
   email: "shrivastavgaurav5656@gmail.com",
-  phone: "+91 8905478455",
   contactForm: "https://form.typeform.com/to/apzUUKK0",
   site: "https://gaurav21s-aiml.vercel.app",
 };
@@ -260,11 +259,19 @@ export const writing = {
 };
 
 export const skills = {
-  logos: [
-    "python", "pytorch", "tensorflow", "scikitlearn", "pandas", "numpy", "huggingface", "langchain",
-    "langgraph", "crewai", "ollama", "anthropic", "qdrant", "redis", "fastapi", "flask",
-    "docker", "postgresql", "mongodb", "supabase", "streamlit", "git", "github", "nextdotjs",
+  // Grouped from the inside out: what I build with most sits closest to the center.
+  rings: [
+    { name: "GenAI and agents", logos: ["langchain", "langgraph", "crewai", "anthropic", "ollama", "huggingface"] },
+    { name: "ML and data", logos: ["python", "pytorch", "tensorflow", "scikitlearn", "pandas", "numpy", "jupyter", "qdrant"] },
+    { name: "Serving and tools", logos: ["fastapi", "flask", "docker", "redis", "postgresql", "mongodb", "supabase", "streamlit", "github", "nextdotjs"] },
   ],
+  names: {
+    python: "Python", pytorch: "PyTorch", tensorflow: "TensorFlow", scikitlearn: "scikit-learn", pandas: "pandas",
+    numpy: "NumPy", huggingface: "Hugging Face", langchain: "LangChain", langgraph: "LangGraph", crewai: "CrewAI",
+    ollama: "Ollama", anthropic: "Anthropic", qdrant: "Qdrant", redis: "Redis", fastapi: "FastAPI", flask: "Flask",
+    docker: "Docker", postgresql: "PostgreSQL", mongodb: "MongoDB", supabase: "Supabase", streamlit: "Streamlit",
+    git: "Git", github: "GitHub", nextdotjs: "Next.js", jupyter: "Jupyter",
+  } as Record<string, string>,
   groups: [
     { name: "GenAI and agents", items: ["LLM integration", "Prompt engineering", "RAG and hybrid search", "LangGraph, LangChain, LlamaIndex", "CrewAI and multi-agent systems", "MCP (Model Context Protocol)"] },
     { name: "ML and NLP", items: ["Transformers and deep learning", "NLP and conversational AI", "Embeddings and vector databases", "TensorFlow, PyTorch, scikit-learn", "Web scraping and data engineering"] },
