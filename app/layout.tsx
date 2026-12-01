@@ -40,7 +40,7 @@ const personLd = {
   jobTitle: "Senior AI Engineer",
   worksFor: { "@type": "Organization", name: "Santa Fe Research Pvt. Ltd." },
   url: SITE,
-  image: `${SITE}/profile.jpeg`,
+  image: `${SITE}/profile-2026.jpg`,
   sameAs: [
     "https://www.linkedin.com/in/gaurav-shrivastav-gs/",
     "https://github.com/gaurav21s",

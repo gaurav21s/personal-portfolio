@@ -113,7 +113,7 @@ export default function Hero() {
       <div className="relative z-10 mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 pb-16 text-center">
         <div className="photo-ring mb-9">
           <Image
-            src="/profile.jpeg"
+            src="/profile-2026.jpg"
             alt="Gaurav Shrivastav"
             width={136}
             height={136}

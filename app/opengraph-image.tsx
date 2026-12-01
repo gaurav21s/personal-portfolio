@@ -7,7 +7,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default async function OG() {
-  const photo = await readFile(join(process.cwd(), "public/profile.jpeg"));
+  const photo = await readFile(join(process.cwd(), "public/profile-2026.jpg"));
   const src = `data:image/jpeg;base64,${photo.toString("base64")}`;
   const rings = [260, 460, 660, 860, 1060];
   return new ImageResponse(
