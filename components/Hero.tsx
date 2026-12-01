@@ -66,7 +66,7 @@ export default function Hero() {
   return (
     <section className="hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#fbfbfc]">
       <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-8 sm:px-10">
-        <ul className="flex items-center gap-5">
+        <ul className="flex items-center gap-4 sm:gap-5">
           {socials.map((s) => {
             const I = Icon[s.icon];
             return (
@@ -78,10 +78,20 @@ export default function Hero() {
             );
           })}
         </ul>
-        <a href="#contact" className="flex items-center gap-2 text-sm tracking-[0.14em] text-gray-700 uppercase transition-colors hover:text-gray-950">
-          <Icon.mail className="h-4 w-4" />
-          <span className="hidden sm:inline">Get in touch</span>
-        </a>
+        <div className="flex items-center gap-3 sm:gap-6">
+          <a
+            href={profile.resume}
+            download
+            className="flex items-center gap-1.5 rounded-full border border-gray-300 bg-white/70 px-3 py-1.5 text-xs tracking-[0.1em] sm:gap-2 sm:px-3.5 sm:text-sm sm:tracking-[0.14em] text-gray-800 uppercase backdrop-blur transition-colors hover:border-gray-800 hover:text-gray-950"
+          >
+            <Icon.download className="h-4 w-4" />
+            Resume
+          </a>
+          <a href="#contact" aria-label="Get in touch" className="flex items-center gap-2 text-sm tracking-[0.14em] text-gray-700 uppercase transition-colors hover:text-gray-950">
+            <Icon.mail className="h-4 w-4" />
+            <span className="hidden sm:inline">Get in touch</span>
+          </a>
+        </div>
       </header>
 
       <div ref={ringsRef} className="rings pointer-events-none absolute inset-0 -z-10" aria-hidden="true">

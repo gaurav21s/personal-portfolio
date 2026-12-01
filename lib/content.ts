@@ -5,6 +5,7 @@ export const profile = {
   location: "Surat, India",
   email: "shrivastavgaurav5656@gmail.com",
   contactForm: "https://form.typeform.com/to/apzUUKK0",
+  resume: "/Gaurav_Shrivastav_Resume.pdf",
   linkedin: "https://www.linkedin.com/in/gaurav-shrivastav-gs/",
   // Paste a Cal.com or Calendly link here to show a "Book a 20-min call" button.
   bookingUrl: "",

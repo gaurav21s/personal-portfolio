@@ -309,6 +309,14 @@ export function Contact() {
               ))}
             </ul>
             <ContactActions />
+            <a
+              href={profile.resume}
+              download
+              className="mt-5 inline-flex items-center gap-2 text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900"
+            >
+              <Icon.download className="h-4 w-4 text-gray-500" />
+              Download my resume (PDF)
+            </a>
             <p className="mt-6 max-w-md text-sm leading-relaxed font-light text-gray-500">{sponsorNote}</p>
           </div>
         </div>

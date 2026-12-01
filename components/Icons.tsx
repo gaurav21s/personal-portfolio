@@ -60,6 +60,11 @@ export const Icon = {
       <circle cx="12" cy="10" r="3" />
     </svg>
   ),
+  download: ({ className }: P) => (
+    <svg {...base} className={className}>
+      <path d="M12 3v12M7 10l5 5 5-5M5 21h14" />
+    </svg>
+  ),
   arrowUpRight: ({ className }: P) => (
     <svg {...base} className={className}>
       <path d="M7 17 17 7M7 7h10v10" />
