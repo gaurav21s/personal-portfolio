@@ -43,6 +43,12 @@ export const Icon = {
       <path d="M6 2v2M10 2v2M14 2v2" />
     </svg>
   ),
+  calendar: ({ className }: P) => (
+    <svg {...base} className={className}>
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18M9 15l2 2 4-4" />
+    </svg>
+  ),
   mail: ({ className }: P) => (
     <svg {...base} className={className}>
       <rect x="2" y="4" width="20" height="16" rx="2" />

@@ -7,8 +7,8 @@ export const profile = {
   contactForm: "https://form.typeform.com/to/apzUUKK0",
   resume: "/Gaurav_Shrivastav_Resume.pdf",
   linkedin: "https://www.linkedin.com/in/gaurav-shrivastav-gs/",
-  // Paste a Cal.com or Calendly link here to show a "Book a 20-min call" button.
-  bookingUrl: "",
+  // Booking page for calls; shown as the first contact button.
+  bookingUrl: "https://topmate.io/gaurav21s",
   site: "https://gaurav21s-aiml.vercel.app",
 };
 
@@ -17,6 +17,7 @@ export const socials = [
   { name: "X", href: "https://x.com/gaurav_21s", icon: "x" },
   { name: "GitHub", href: "https://github.com/gaurav21s", icon: "github" },
   { name: "Medium", href: "https://medium.com/@gaurav21s", icon: "medium" },
+  { name: "Topmate", href: "https://topmate.io/gaurav21s", icon: "calendar" },
   { name: "Buy me a coffee", href: "https://coff.ee/gaurav21s", icon: "coffee" },
 ] as const;
 

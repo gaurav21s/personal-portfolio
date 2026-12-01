@@ -66,11 +66,11 @@ export default function Hero() {
   return (
     <section className="hero relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-[#fbfbfc]">
       <header className="relative z-20 mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-8 sm:px-10">
-        <ul className="flex items-center gap-4 sm:gap-5">
+        <ul className="flex items-center gap-3.5 sm:gap-5">
           {socials.map((s) => {
             const I = Icon[s.icon];
             return (
-              <li key={s.name}>
+              <li key={s.name} className={s.icon === "coffee" ? "hidden sm:list-item" : undefined}>
                 <a href={s.href} target="_blank" rel="noreferrer" aria-label={s.name} className="text-gray-400 transition-colors hover:text-gray-800">
                   <I className="h-[18px] w-[18px]" />
                 </a>

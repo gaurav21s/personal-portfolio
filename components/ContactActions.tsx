@@ -12,7 +12,8 @@ export default function ContactActions({ align = "start" }: { align?: "start" | 
           rel="noreferrer"
           className="inline-flex items-center justify-center rounded-full bg-gray-900 px-7 py-3.5 font-medium tracking-wide text-white shadow-lg transition-colors hover:bg-black"
         >
-          Book a 20-min call
+          <Icon.calendar className="mr-2 h-4 w-4" />
+          Book a call on Topmate
         </a>
       )}
       <a
