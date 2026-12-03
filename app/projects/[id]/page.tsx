@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import ArchDiagram from "@/components/ArchDiagram";
+import DiagramBoard from "@/components/nb/DiagramBoard";
 import ContactActions from "@/components/ContactActions";
 import ShareBar from "@/components/ShareBar";
-import { Icon } from "@/components/Icons";
 import { diagrams } from "@/lib/diagrams";
 import { profile, projects } from "@/lib/content";
+import { FILE_NAME } from "@/lib/notebook";
 
 type Params = { params: Promise<{ id: string }> };
 
@@ -41,84 +41,75 @@ export default async function ProjectPage({ params }: Params) {
   const url = `${profile.site}/projects/${p.id}`;
 
   return (
-    <main className="min-h-screen bg-gray-50">
-      <div className="mx-auto max-w-6xl px-6 pt-10 pb-24 sm:px-8">
-        <nav className="flex items-center justify-between text-sm">
-          <Link href="/#projects" className="text-gray-500 transition-colors hover:text-gray-900">
-            ← All projects
+    <>
+      <header className="bar">
+        <div className="bar-in">
+          <Link href="/" className="file">
+            <i aria-hidden="true" />
+            {FILE_NAME} <small>/ {p.id.replace(/-/g, "_")}</small>
           </Link>
-          <Link href="/" className="tracking-[0.14em] text-gray-700 uppercase hover:text-gray-950">
-            {profile.name}
+          <Link href="/" className="btn">
+            ← Back to the notebook
           </Link>
-        </nav>
+        </div>
+      </header>
+      <main className="pp">
+        <p className="pp-kicker">
+          {p.kicker} · {p.context}
+          {p.year && ` · ${p.year}`}
+        </p>
+        <h1>{p.name}</h1>
+        <p className="pp-lede">{p.description}</p>
 
-        <header className="mt-16 max-w-3xl">
-          <p className="text-xs tracking-[0.16em] text-gray-400 uppercase">
-            {p.context}
-            {p.year && ` · ${p.year}`}
-          </p>
-          <h1 className="mt-3 text-4xl font-light tracking-tight text-gray-950 sm:text-5xl">{p.name}</h1>
-          <p className="mt-2 text-xs tracking-[0.18em] text-gray-500 uppercase">{p.kicker}</p>
-          <p className="mt-6 text-lg leading-relaxed font-light text-gray-700">{p.description}</p>
-        </header>
+        {diagrams[p.id] && (
+          <div className="pp-board">
+            <DiagramBoard id={p.id} title={p.name} />
+          </div>
+        )}
 
-        {diagrams[p.id] && <ArchDiagram id={p.id} title={p.name} diagram={diagrams[p.id]} />}
-
-        <div className="mt-12 grid gap-10 md:grid-cols-[1.3fr_1fr] md:gap-16">
-          <div>
-            <h2 className="mb-4 text-xs font-medium tracking-[0.16em] text-gray-900 uppercase">Highlights</h2>
-            <ul className="space-y-2.5">
+        <div className="pp-grid">
+          <section className="card">
+            <h2>highlights</h2>
+            <ul className="pts">
               {p.points.map((pt) => (
-                <li key={pt} className="flex gap-3 font-light text-gray-700">
-                  <span className="mt-2.5 h-1 w-1 shrink-0 rounded-full bg-gray-400" aria-hidden="true" />
-                  {pt}
-                </li>
+                <li key={pt}>{pt}</li>
               ))}
             </ul>
-          </div>
-          <div className="space-y-6">
-            <div>
-              <h2 className="mb-4 text-xs font-medium tracking-[0.16em] text-gray-900 uppercase">Built with</h2>
-              <ul className="flex flex-wrap gap-2">
-                {p.tags.map((t) => (
-                  <li key={t} className="rounded border border-gray-200 bg-white px-2 py-1 text-xs text-gray-600">
-                    {t}
-                  </li>
-                ))}
-              </ul>
-            </div>
+          </section>
+          <section className="card">
+            <h2>built with</h2>
+            <ul className="tags">
+              {p.tags.map((t) => (
+                <li key={t}>{t}</li>
+              ))}
+            </ul>
             {p.links && (
-              <div className="flex flex-wrap gap-5">
+              <div className="pp-links">
                 {p.links.map((l) => (
-                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer" className="group inline-flex items-center gap-1.5 text-sm text-gray-900 underline decoration-gray-300 underline-offset-4 hover:decoration-gray-900">
-                    {l.label}
-                    <Icon.arrowUpRight className="h-3.5 w-3.5 text-gray-400 group-hover:text-gray-900" />
+                  <a key={l.href} href={l.href} target="_blank" rel="noreferrer">
+                    {l.label} ↗
                   </a>
                 ))}
               </div>
             )}
-          </div>
+          </section>
         </div>
 
-        <div className="mt-12 border-t border-gray-200 pt-8">
+        <div style={{ marginTop: 28 }}>
           <ShareBar url={url} text={`How ${p.name} works, drawn out box by box:`} />
         </div>
 
-        <section className="mt-16 rounded-2xl border border-gray-200 bg-white p-8 text-center sm:p-12">
-          <h2 className="text-2xl font-light text-gray-900">Building something like this?</h2>
-          <p className="mx-auto mt-3 max-w-xl font-light text-gray-600">
-            I'm a Senior AI Engineer working on agentic RAG and LLM pipelines. Happy to talk through architecture, collaborations or roles.
-          </p>
-          <div className="mt-8">
-            <ContactActions align="center" />
-          </div>
+        <section className="card pp-cta">
+          <h2>building something like this?</h2>
+          <p>I&apos;m a Senior AI Engineer working on agentic RAG and LLM pipelines. Happy to talk through architecture, collaborations or roles.</p>
+          <ContactActions align="center" />
         </section>
 
-        <Link href={`/projects/${next.id}`} className="group mt-16 flex items-center justify-between border-t border-gray-200 pt-8">
-          <span className="text-xs tracking-[0.16em] text-gray-400 uppercase">Next project</span>
-          <span className="text-xl font-light text-gray-900 transition-colors group-hover:text-blue-700">{next.name} →</span>
+        <Link href={`/projects/${next.id}`} className="pp-next">
+          <small>Next project</small>
+          <span>{next.name} →</span>
         </Link>
-      </div>
-    </main>
+      </main>
+    </>
   );
 }
